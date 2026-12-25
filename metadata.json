@@ -1,0 +1,6 @@
+{
+  "name": "Pokédex 3D",
+  "description": "Free, no-login interactive Pokédex covering all 1,025 Pokémon with full encyclopedia details, evolution chains, moves, type charts, comparisons, and official animated Scarlet & Violet sprites you can poke, wiggle, flip, and inspect in shiny form.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

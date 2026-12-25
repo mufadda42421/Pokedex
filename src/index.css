@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-pokedex-red: #dc0a2d;
+  --color-pokedex-red-dark: #a80722;
+  --color-pokedex-screen: #0f172a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input {
+    &:focus-visible {
+      outline: 2px solid #dc0a2d;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive sprite physics keyframes (compositor-only transform/opacity) */
+@keyframes sprite-poke {
+  0% { transform: scale(1, 1); }
+  22% { transform: scale(1.16, 0.82) translateY(8%); }
+  48% { transform: scale(0.92, 1.12) translateY(-6%); }
+  72% { transform: scale(1.06, 0.96) translateY(2%); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes sprite-wiggle {
+  0% { transform: rotate(0deg) scale(1); }
+  14% { transform: rotate(-13deg) scale(1.05, 0.96); }
+  28% { transform: rotate(12deg) scale(0.97, 1.04); }
+  44% { transform: rotate(-10deg) scale(1.03, 0.98); }
+  60% { transform: rotate(8deg) scale(0.98, 1.02); }
+  78% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes sprite-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  16% { transform: translateY(10%) scale(1.14, 0.84); }
+  46% { transform: translateY(-28%) scale(0.92, 1.10); }
+  70% { transform: translateY(4%) scale(1.08, 0.92); }
+  86% { transform: translateY(-6%) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes sprite-spin {
+  0% { transform: perspective(700px) rotateY(0deg) scale(1); }
+  45% { transform: perspective(700px) rotateY(190deg) translateY(-10%) scale(1.08); }
+  100% { transform: perspective(700px) rotateY(360deg) scale(1); }
+}
+
+@keyframes sprite-burst {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+  60% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sprite-idle-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes particle-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.25) rotate(220deg);
+  }
+}
+
+.anim-sprite-poke { animation: sprite-poke 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-sprite-wiggle { animation: sprite-wiggle 680ms cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-sprite-jump { animation: sprite-jump 680ms cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-sprite-spin { animation: sprite-spin 720ms cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-sprite-burst { animation: sprite-burst 560ms cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-sprite-idle { animation: sprite-idle-bob 3.6s ease-in-out infinite; }
+.anim-particle { animation: particle-fly 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
